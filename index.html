@@ -7,9 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script defer crossorigin="anonymous" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 </head>
 <body>
 
@@ -17,8 +16,8 @@
   <button class="logo" type="button" data-go-home aria-label="Vaultex home">vault<span>ex</span></button>
   <div class="nav-links">
     <a href="#how" data-home-link>How it works</a>
-    <a href="#pricing" data-home-link>Pricing</a>
-    <a href="#" id="docs-link">Docs</a>
+    <a href="#pricing" data-home-link>Free plan</a>
+    <a href="https://github.com/jinayshah2008/vaultex-host#readme" target="_blank" rel="noopener">Docs</a>
   </div>
   <div id="auth-area" class="auth-actions"></div>
 </nav>
@@ -27,24 +26,12 @@
   <section class="hero">
     <div class="eyebrow">Static site hosting &middot; no domain required</div>
     <h1>Drop your HTML. <em>Get a link.</em> Done.</h1>
-    <p class="sub">Upload a folder, get a live site at your own corner of vaultex.me - no server setup, no domain purchase, no waiting.</p>
+    <p class="sub">Publish a folder of HTML, CSS and JavaScript. Get a public link you can share in seconds, without setting up a server.</p>
 
-    <div id="hero-ticket-wrap" hidden>
-      <div class="site-card" style="cursor:default;max-width:380px;margin:0 auto 8px">
-        <div class="site-card-top">
-          <div class="ticket-label">Deposited</div>
-          <div class="live-badge">Live</div>
-        </div>
-        <div class="ticket-file" id="hero-ticket-file">[1 file]</div>
-        <div class="ticket-arrow">issued as &darr;</div>
-        <div class="ticket-url" id="hero-ticket-url">rahul.vaultex.me</div>
-      </div>
-      <p class="hero-note">Free plan assigns a random address &middot; upgrade anytime to claim your own name</p>
-    </div>
-
+    <noscript>Enable JavaScript to upload and manage your sites.</noscript>
     <div class="cta-row">
       <button type="button" class="btn btn-primary" data-deploy-trigger>Deploy a site free</button>
-      <a href="#pricing" class="btn btn-secondary">See pricing</a>
+      <a href="#pricing" class="btn btn-secondary">See free plan</a>
     </div>
   </section>
 
@@ -55,117 +42,31 @@
       </div>
       <div class="steps">
         <div class="step">
-          <div class="step-num">01 - Drop</div>
+          <div class="step-num">01 · Drop</div>
           <h3>Upload your files</h3>
-          <p>Drag in your HTML, CSS, JS and images - or a single ZIP. No build tools, no config files needed.</p>
+          <p>Choose a folder or ZIP to keep your file paths together. For a single page, just drop the HTML file.</p>
         </div>
         <div class="step">
-          <div class="step-num">02 - Claim</div>
-          <h3>Get your address</h3>
-          <p>Free accounts get a randomly issued address instantly. Paid plans let you pick your own name on vaultex.me.</p>
+          <div class="step-num">02 · Check</div>
+          <h3>Check your files</h3>
+          <p>Choose the page visitors should see first. We check the files and assign an address before you publish.</p>
         </div>
         <div class="step">
-          <div class="step-num">03 - Share</div>
-          <h3>It's live, globally</h3>
-          <p>Served instantly over HTTPS from the edge. Share the link, scan the QR code, or embed it anywhere.</p>
+          <div class="step-num">03 · Share</div>
+          <h3>Share your site</h3>
+          <p>Open your link and send it to anyone. Keep your workspace key private so only you can manage the site.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="pricing" id="pricing">
-    <div class="wrap">
-      <div class="section-head">
-        <h2>Plans that don't punish you for starting small</h2>
-      </div>
-      <div class="plans">
-        <div class="plan" data-plan="free">
-          <div class="plan-name">Free</div>
-          <div class="plan-price">&#8377;0</div>
-          <div class="plan-tag">forever</div>
-          <ul class="plan-feats">
-            <li><span>Address</span><span>Random</span></li>
-            <li><span>Projects</span><span>1</span></li>
-            <li><span>Upload limit</span><span>5 MB</span></li>
-            <li><span>Visits / mo</span><span>3,000</span></li>
-            <li><span>Analytics</span><span>Basic</span></li>
-            <li><span>QR codes</span><span class="no">-</span></li>
-            <li><span>Custom 404</span><span class="no">-</span></li>
-            <li><span>Remove banner</span><span class="no">-</span></li>
-          </ul>
-          <a href="#" class="plan-cta" data-deploy-trigger>Start free</a>
-        </div>
-
-        <div class="plan" data-plan="mini">
-          <div class="plan-name">Mini</div>
-          <div class="plan-price">&#8377;59<span>/mo</span></div>
-          <div class="plan-tag">for your own name</div>
-          <ul class="plan-feats">
-            <li><span>Address</span><span>Custom</span></li>
-            <li><span>Projects</span><span>2</span></li>
-            <li><span>Upload limit</span><span>15 MB</span></li>
-            <li><span>Visits / mo</span><span>10,000</span></li>
-            <li><span>Analytics</span><span>Limited</span></li>
-            <li><span>QR codes</span><span class="yes">&#10003;</span></li>
-            <li><span>Custom 404</span><span class="yes">&#10003;</span></li>
-            <li><span>Remove banner</span><span class="yes">&#10003;</span></li>
-          </ul>
-          <a href="https://rzp.io/l/REPLACE-MINI-LINK" class="plan-cta">Choose Mini</a>
-        </div>
-
-        <div class="plan featured" data-plan="solo">
-          <div class="plan-banner">Most popular &middot; our Solo plan</div>
-          <div class="plan-name">Solo</div>
-          <div class="plan-price">&#8377;199<span>/mo</span></div>
-          <div class="plan-tag">most popular</div>
-          <ul class="plan-feats">
-            <li><span>Address</span><span>Custom</span></li>
-            <li><span>Projects</span><span>5</span></li>
-            <li><span>Upload limit</span><span>50 MB</span></li>
-            <li><span>Visits / mo</span><span>50,000</span></li>
-            <li><span>Analytics</span><span>Full</span></li>
-            <li><span>Feedback mode</span><span class="yes">&#10003;</span></li>
-            <li><span>Password protect</span><span class="yes">&#10003;</span></li>
-            <li><span>Link tracking</span><span class="yes">&#10003;</span></li>
-          </ul>
-          <a href="https://rzp.io/l/REPLACE-SOLO-LINK" class="plan-cta">Choose Solo</a>
-        </div>
-
-        <div class="plan" data-plan="pro">
-          <div class="plan-name">Pro</div>
-          <div class="plan-price">&#8377;499<span>/mo</span></div>
-          <div class="plan-tag">for builders</div>
-          <ul class="plan-feats">
-            <li><span>Projects</span><span>15</span></li>
-            <li><span>Upload limit</span><span>150 MB</span></li>
-            <li><span>Visits / mo</span><span>200,000</span></li>
-            <li><span>Capture emails</span><span class="yes">&#10003;</span></li>
-            <li><span>File editor</span><span class="yes">&#10003;</span></li>
-            <li><span>API access</span><span class="yes">&#10003;</span></li>
-            <li><span>Priority support</span><span class="yes">&#10003;</span></li>
-            <li><span>Everything in Solo</span><span class="yes">&#10003;</span></li>
-          </ul>
-          <a href="https://rzp.io/l/REPLACE-PRO-LINK" class="plan-cta">Choose Pro</a>
-        </div>
-
-        <div class="plan" data-plan="custom">
-          <div class="plan-name">Custom</div>
-          <div class="plan-price" style="font-size:18px">Let's talk</div>
-          <div class="plan-tag">for teams</div>
-          <ul class="plan-feats">
-            <li><span>Projects</span><span>Negotiable</span></li>
-            <li><span>Limits</span><span>Negotiable</span></li>
-            <li><span>Custom domains</span><span class="yes">&#10003;</span></li>
-            <li><span>Team accounts</span><span class="yes">&#10003;</span></li>
-            <li><span>Everything in Pro</span><span class="yes">&#10003;</span></li>
-          </ul>
-          <a href="mailto:hello@vaultex.me" class="plan-cta">Contact us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>vaultex.me - deploy a static site in seconds</footer>
+<section id="pricing" class="pricing wrap">
+  <div class="offer">
+    <div><p class="eyebrow">Free plan</p><h2>One public site, free.</h2><p>Up to 5 MB and 200 files per workspace. No card or email required.</p></div>
+    <button type="button" class="btn btn-primary" data-deploy-trigger>Start free</button>
+  </div>
+</section>
+<footer><a href="https://vaultex.me/">Vaultex</a> &middot; <a href="https://github.com/jinayshah2008/vaultex-host#readme">Hosting guide</a></footer>
 </main>
 
 <main id="deploy-view" class="deploy-view" hidden>
@@ -174,7 +75,7 @@
       <div>
         <div class="eyebrow" style="margin-bottom:0">New deployment</div>
         <h1>Put your site online.</h1>
-        <p>Add a ZIP, a folder, or your individual site files. Review the free-plan settings, then deploy.</p>
+        <p>Add a ZIP, a folder, or your individual site files. Use relative paths for links and assets.</p>
       </div>
       <div class="plan-pill">Free plan &middot; 1 project</div>
     </div>
@@ -184,7 +85,7 @@
         <div class="panel-head">
           <div class="panel-label">Step 01</div>
           <h2>Upload your site</h2>
-          <p>Your project needs an index.html file at its root.</p>
+          <p>Include index.html or choose another HTML file below.</p>
         </div>
         <div class="panel-body">
           <div id="drop-zone" class="drop-zone" tabindex="0" role="button" aria-label="Upload website files">
@@ -196,10 +97,10 @@
                 <button class="small-button" type="button" id="choose-files">Choose files</button>
                 <button class="small-button secondary" type="button" id="choose-folder">Choose folder</button>
               </div>
-              <p class="limit-copy">FREE LIMIT: 5 MB TOTAL &middot; STATIC FILES ONLY</p>
+              <p class="limit-copy">UP TO 5 MB &middot; STATIC FILES ONLY</p>
             </div>
           </div>
-          <input id="file-input" type="file" multiple accept=".zip,.html,.htm,.css,.js,.json,.txt,.xml,.svg,.png,.jpg,.jpeg,.gif,.webp,.ico,.woff,.woff2,.ttf" hidden>
+          <input id="file-input" type="file" multiple  hidden>
           <input id="folder-input" type="file" webkitdirectory directory multiple hidden>
 
           <div class="file-summary">
@@ -216,8 +117,8 @@
       <section class="panel">
         <div class="panel-head">
           <div class="panel-label">Step 02</div>
-          <h2>Free plan settings</h2>
-          <p>These values are used for your Supabase upload.</p>
+          <h2>Publish settings</h2>
+          <p>Review the address and choose a starting page.</p>
         </div>
         <div class="panel-body">
           <div class="settings-list">
@@ -232,7 +133,7 @@
                 <input id="site-url" type="text" readonly>
                 <button class="refresh-slug" id="refresh-slug" type="button" title="Generate another address" aria-label="Generate another address">&#8635;</button>
               </div>
-              <p class="setting-help">Free sites receive a random vaultex.me address.</p>
+              <p class="setting-help">Your site will open at this public HTTPS link.</p>
             </div>
 
             <div class="setting">
@@ -242,25 +143,12 @@
               </select>
             </div>
 
-            <div class="toggle-row">
-              <div class="toggle-copy">
-                <strong>Public site</strong>
-                <span>Anyone with the link can view it</span>
-              </div>
-              <label class="switch">
-                <input id="public-site" type="checkbox" checked>
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="free-box">
-              <strong>Included on Free</strong>
-              1 project, 5 MB upload, HTTPS, 3,000 visits per month, and basic analytics.
-            </div>
+            <div class="free-box"><strong>Public hosting</strong>All uploaded files will be public. Leave out private documents, passwords and API keys.</div>
+            <label class="check-line"><input type="checkbox" id="public-site"> I want to publish these files publicly.</label>
 
             <div>
               <button type="button" class="deploy-button" id="deploy-button" disabled>Deploy site free</button>
-              <p id="deploy-status" class="deploy-status">Select your site files to continue.</p>
+              <p role="status" id="deploy-status" class="deploy-status">Select your site files to continue.</p>
             </div>
           </div>
         </div>
@@ -270,12 +158,12 @@
         <div class="success-mark">&#10003;</div>
         <div>
           <h3>Your site is live.</h3>
-          <p>Your files were uploaded to hosting storage and saved to your account.</p>
-          <span id="success-url" class="success-url"></span>
+          <p>Share the link below. Save your private workspace key from the dashboard to manage this site on another device.</p>
+          <a id="success-url" class="success-url" rel="noopener noreferrer" target="_blank"></a>
         </div>
         <div class="success-actions">
           <button type="button" class="small-button" id="copy-url">Copy link</button>
-          <button type="button" class="small-button secondary" id="new-deploy">New deploy</button>
+          <button type="button" class="small-button secondary" data-key>Save key</button>
           <button type="button" class="small-button secondary" id="go-dashboard-from-success">View dashboard</button>
         </div>
       </section>
@@ -289,110 +177,34 @@
       <div>
         <div class="eyebrow" style="margin-bottom:0">Your sites</div>
         <h1>Dashboard</h1>
-        <p id="dashboard-pill" class="plan-pill">Free plan &middot; 0/1 projects</p>
+        <p id="dashboard-pill" class="plan-pill">Free plan &middot; 1 site per workspace</p>
       </div>
-      <label class="demo-plan-switch">
-        Demo: simulate plan
-        <select id="demo-plan-select" aria-label="Simulate plan for testing">
-          <option value="free">Free (1)</option>
-          <option value="mini">Mini (2)</option>
-          <option value="solo">Solo (5)</option>
-          <option value="pro">Pro (15)</option>
-        </select>
-      </label>
+      <button type="button" class="small-button secondary" data-key>Workspace key</button>
     </div>
+    <p id="dashboard-status" role="status"></p>
     <div id="ticket-grid" class="ticket-grid"></div>
+    <div class="free-box key-note"><strong>Keep your workspace key safe.</strong>It’s the only way to reopen this dashboard on another device. Anyone with it can manage your site.</div>
+    <button type="button" class="text-link" id="forget">Forget this workspace on this device</button>
   </div>
 </main>
 
-<div class="modal" id="customize-modal" aria-hidden="true">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="customize-title">
-    <button type="button" class="modal-close" id="close-customize" aria-label="Close">&times;</button>
-    <div class="modal-top">
-      <div class="modal-kicker">Site settings</div>
-      <h2 class="modal-title" id="customize-title">Customize</h2>
-      <p class="modal-copy" id="customize-url"></p>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <button class="modal-close" type="button" id="close" aria-label="Close">&times;</button>
+  <p class="eyebrow">Vaultex Host</p>
+  <h2 id="dialog-title"></h2>
+  <p id="dialog-info"></p>
+  <form id="dialog-form">
+    <label class="field" id="key-field" hidden>Private workspace key
+      <input id="workspace-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
+    </label>
+    <p id="dialog-status" role="status"></p>
+    <div class="dialog-actions">
+      <button type="button" class="small-button secondary" id="cancel">Cancel</button>
+      <button type="submit" class="small-button" id="confirm"></button>
     </div>
-    <div class="ticket-feature-list" id="customize-features"></div>
-    <div class="danger-zone">
-      <div class="danger-zone-copy">
-        <strong>Delete this site</strong>
-        <span>This removes the deployment and frees up a project slot. This can't be undone.</span>
-      </div>
-      <button type="button" class="danger-button" id="delete-site-button" data-step="confirm">Delete site</button>
-    </div>
-  </div>
-</div>
-
-<div class="modal" id="auth-modal" aria-hidden="true">
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="auth-title">
-    <button type="button" class="modal-close" id="close-auth" aria-label="Close">&times;</button>
-    <div class="modal-top">
-      <div class="modal-kicker">Welcome to Vaultex</div>
-      <h2 class="modal-title" id="auth-title">Sign in to deploy</h2>
-      <p class="modal-copy" id="auth-copy">Continue to your free deployment workspace.</p>
-    </div>
-
-    <div class="auth-tabs" role="tablist">
-      <button type="button" class="auth-tab active" data-auth-mode="signin" role="tab">Sign in</button>
-      <button type="button" class="auth-tab" data-auth-mode="signup" role="tab">Create account</button>
-    </div>
-
-    <form class="auth-form" id="auth-form" novalidate>
-      <div class="field" id="name-field" hidden>
-        <label for="auth-name">Your name</label>
-        <input id="auth-name" type="text" autocomplete="name" placeholder="Rahul Sharma">
-      </div>
-
-      <div class="field">
-        <label for="auth-email">Email address</label>
-        <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label for="auth-password">Password</label>
-          <input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required>
-        </div>
-        <div class="field" id="confirm-field" hidden>
-          <label for="auth-confirm">Confirm</label>
-          <input id="auth-confirm" type="password" autocomplete="new-password" placeholder="Repeat password">
-        </div>
-      </div>
-
-      <div class="field" id="otp-field" hidden>
-        <label for="auth-otp">6-digit code</label>
-        <input id="auth-otp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="123456">
-      </div>
-
-      <div class="form-meta" id="signin-meta">
-        <label class="check-line"><input type="checkbox" id="remember-user" checked> Remember me</label>
-        <button type="button" class="text-link" id="forgot-password">Forgot password?</button>
-      </div>
-      <div class="form-meta">
-        <button type="button" class="text-link" id="use-otp">Sign in with a one-time code instead</button>
-        <button type="button" class="text-link" id="use-password" hidden>Use password instead</button>
-      </div>
-
-      <button type="submit" class="auth-submit" id="auth-submit">Sign in</button>
-      <p class="form-message" id="auth-message" role="status"></p>
-
-      <div class="divider">or continue with</div>
-      <div class="social-grid">
-        <button type="button" class="social-button" data-provider="google">
-          <span class="social-mark google-mark"></span>
-          Google
-        </button>
-        <button type="button" class="social-button" data-provider="github">
-          <span class="social-mark">GH</span>
-          GitHub
-        </button>
-      </div>
-      <p class="demo-note">Your account, plan, and deployed sites are stored securely with Supabase.</p>
-    </form>
-  </div>
-</div>
-
-<script src="script.js"></script>
+  </form>
+</dialog>
+<script src="files.js?v=3"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
