@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <title>Vaultex Host</title>
+  <rect width="64" height="64" rx="14" fill="#161A22"/>
+  <path d="M8 14 23 14 25.5 37.5 38.5 14 54 14 32 50 14.5 50Z" fill="#FFFCF7"/>
+  <circle cx="47" cy="44" r="6.5" fill="#E4B437"/>
+</svg>
