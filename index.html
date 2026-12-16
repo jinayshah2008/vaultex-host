@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script defer crossorigin="anonymous" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 </head>
 <body>
@@ -24,9 +24,9 @@
 
 <main id="landing-view">
   <section class="hero">
-    <div class="eyebrow">Static site hosting &middot; no domain required</div>
+    <div class="eyebrow">Static hosting &middot; free subdomain</div>
     <h1>Drop your HTML. <em>Get a link.</em> Done.</h1>
-    <p class="sub">Publish a folder of HTML, CSS and JavaScript. Get a public link you can share in seconds, without setting up a server.</p>
+    <p class="sub">Upload your HTML, CSS and JavaScript. Pick a free address like <strong>my-site.vaultex.me</strong> and share it in seconds.</p>
 
     <noscript>Enable JavaScript to upload and manage your sites.</noscript>
     <div class="cta-row">
@@ -47,9 +47,9 @@
           <p>Choose a folder or ZIP to keep your file paths together. For a single page, just drop the HTML file.</p>
         </div>
         <div class="step">
-          <div class="step-num">02 · Check</div>
-          <h3>Check your files</h3>
-          <p>Choose the page visitors should see first. We check the files and assign an address before you publish.</p>
+          <div class="step-num">02 · Name</div>
+          <h3>Choose your subdomain</h3>
+          <p>Type a name and check if it’s available. Pick the page visitors should see first.</p>
         </div>
         <div class="step">
           <div class="step-num">03 · Share</div>
@@ -62,9 +62,25 @@
 
 <section id="pricing" class="pricing wrap">
   <div class="offer">
-    <div><p class="eyebrow">Free plan</p><h2>One public site, free.</h2><p>Up to 5 MB and 200 files per workspace. No card or email required.</p></div>
+    <div><p class="eyebrow">Free plan</p><h2>One public site, free.</h2><p>Your own .vaultex.me address, 5 MB and up to 200 files per workspace. No card or email required.</p></div>
     <button type="button" class="btn btn-primary" data-deploy-trigger>Start free</button>
   </div>
+</section>
+<section class="wrap" id="support" hidden aria-labelledby="support-title">
+  <details>
+    <summary id="support-title">Support Vaultex</summary>
+    <p>Hosting and subdomains are free. You can make a one-time contribution of your choice.</p>
+    <div class="support-options">
+      <img id="support-qr" alt="Scan this merchant QR code with your UPI app" width="180" hidden>
+      <div>
+        <strong id="support-name" hidden></strong>
+        <div id="support-id" hidden><span></span> <button type="button" class="text-link" id="copy-upi">Copy UPI ID</button></div>
+        <a id="support-link" class="small-button" rel="noopener noreferrer" hidden>Open payment page</a>
+        <p id="support-note">Check the recipient and amount before you pay. Your payment app provides the receipt.</p>
+        <p role="status" id="support-status"></p>
+      </div>
+    </div>
+  </details>
 </section>
 <footer><a href="https://vaultex.me/">Vaultex</a> &middot; <a href="https://github.com/jinayshah2008/vaultex-host#readme">Hosting guide</a></footer>
 </main>
@@ -75,7 +91,7 @@
       <div>
         <div class="eyebrow" style="margin-bottom:0">New deployment</div>
         <h1>Put your site online.</h1>
-        <p>Add a ZIP, a folder, or your individual site files. Use relative paths for links and assets.</p>
+        <p>Add a ZIP, a folder, or your individual site files. Choose a free subdomain for your project.</p>
       </div>
       <div class="plan-pill">Free plan &middot; 1 project</div>
     </div>
@@ -118,7 +134,7 @@
         <div class="panel-head">
           <div class="panel-label">Step 02</div>
           <h2>Publish settings</h2>
-          <p>Review the address and choose a starting page.</p>
+          <p>Choose a name, a free address and a starting page.</p>
         </div>
         <div class="panel-body">
           <div class="settings-list">
@@ -128,12 +144,13 @@
             </div>
 
             <div class="setting">
-              <label for="site-url">Assigned address</label>
+              <label for="site-url">Free subdomain</label>
               <div class="url-preview">
-                <input id="site-url" type="text" readonly>
+                <input id="site-url" type="text" placeholder="my-site" maxlength="63" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="url-status">
+                <span class="url-suffix">.vaultex.me</span>
                 <button class="refresh-slug" id="refresh-slug" type="button" title="Generate another address" aria-label="Generate another address">&#8635;</button>
               </div>
-              <p class="setting-help">Your site will open at this public HTTPS link.</p>
+              <p class="setting-help" id="url-status" role="status">Type a name to check availability.</p>
             </div>
 
             <div class="setting">
@@ -197,6 +214,13 @@
     <label class="field" id="key-field" hidden>Private workspace key
       <input id="workspace-key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false">
     </label>
+    <div id="rename-field" class="setting" hidden>
+      <label for="rename-url">New subdomain</label>
+      <div class="url-preview">
+        <input id="rename-url" type="text" placeholder="my-site" maxlength="63" autocapitalize="none" autocomplete="off" spellcheck="false" aria-describedby="dialog-status">
+        <span class="url-suffix">.vaultex.me</span>
+      </div>
+    </div>
     <p id="dialog-status" role="status"></p>
     <div class="dialog-actions">
       <button type="button" class="small-button secondary" id="cancel">Cancel</button>
@@ -204,7 +228,8 @@
     </div>
   </form>
 </dialog>
-<script src="files.js?v=3"></script>
-<script src="script.js?v=3"></script>
+<script src="files.js?v=4"></script>
+<script src="script.js?v=4"></script>
+<script src="payment.js?v=4"></script>
 </body>
 </html>

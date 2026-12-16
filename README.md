@@ -1,30 +1,40 @@
 # Vaultex Host
 
-[Deploy a site](https://host.vaultex.me/#deploy) · [Open Vaultex Host](https://host.vaultex.me/)
+[Publish a site](https://host.vaultex.me/#deploy) · [Manage your site](https://host.vaultex.me/#dashboard)
 
-Host one public static site per workspace. Upload up to 200 files totalling 5 MB after extraction. No email or payment is needed.
+Publish a static site at **your-name.vaultex.me**. Each free workspace includes one public site, a choice of subdomain and up to 200 files totalling 5 MB after extraction. No email or payment is required.
 
 ## Publish
 
-1. Choose **Deploy a site free**. Drop a folder, pick a ZIP, or select individual files. For nested folders, use the folder picker or a ZIP.
-2. Check the file list. The first page defaults to `index.html` or the only HTML file. Choose a different entry page if needed.
-3. Confirm that every file can be public and select **Publish site**. Keep credentials, private documents and source configuration out of the folder.
-4. Open the verified link and share it. Select **Save key** and store your private workspace key in a password manager.
+1. Choose **Deploy a site free**. Drop a folder, pick a ZIP or select individual files. Use a ZIP or the folder picker to preserve nested folders.
+2. Name the project and edit **Free subdomain**. Pick an available name with 1–63 letters, digits or internal hyphens. Existing Vaultex services and common service names are reserved. The name is claimed when the upload begins.
+3. Choose an HTML entry file. Review everything before selecting **Publish site**. Keep passwords, private documents and server configuration out of the upload.
+4. Open the verified HTTPS link and share it. Use **Save key** to store your private workspace key in a password manager.
 
-Use relative URLs like `./assets/style.css` and `./about.html`. Each site has a path under `https://vaultex-host.jinays2008.workers.dev/s/`. Paths starting with `/` refer to the server root. Sites run in a browser sandbox. Static HTML, CSS, JavaScript, images and fonts are supported. Server code, storage-dependent apps, form submissions and service workers are unsupported.
+Use relative paths such as `./assets/style.css` or root paths such as `/assets/style.css` on your subdomain. Older path-based links work with relative paths. Static HTML, CSS, JavaScript, images and fonts run in a browser sandbox. Server code, storage-dependent apps, form submissions and service workers are unsupported.
 
 ## Manage your site
 
-The browser remembers your private key. **Dashboard** lets you visit, copy the link or delete your own site. Deleting a site frees the slot. A new upload gets a new address. **Forget this workspace** only clears access on that browser.
+The browser remembers your private key. **Restore** opens the workspace on another device using that key. Anyone with it can manage or delete the site. There is no email recovery. **Forget this workspace** clears access on that browser only.
 
-To move to another browser, open the home page and choose **Restore**. Paste your private key. Anyone with that key can delete the site. There is no email recovery. Public links never include the key.
-
-If an upload stops, check the dashboard. Discard an incomplete upload and try again. Incomplete uploads are never served and expire on a later upload after an hour.
+**Dashboard → Change address** adds a new public address while keeping the original link active. You can keep one additional address. Replacing it releases the previous additional name. Deleting the site removes the files and releases both names. Incomplete uploads are hidden and expire on a later upload after one hour.
 
 ## Hosting
 
-GitHub Pages serves the dashboard at [host.vaultex.me](https://host.vaultex.me/). The separate Cloudflare Worker in `worker.mjs` uses a D1 database bound as `DB`. It initializes its schema on first use. The Worker stores only a hash of each workspace key and serves files from completed uploads. Quotas apply on the free tier. The legacy Supabase service is disconnected. Its accounts and uploads have not been migrated.
+GitHub Pages serves [host.vaultex.me](https://host.vaultex.me/). The `vaultex-host` Worker in `worker.mjs` stores hashed keys, site metadata and files in a dedicated D1 database bound as `DB`. It creates its tables at first use. The `vaultex-router` Worker in `router.mjs` handles the proxied wildcard route `*.vaultex.me/*` through a service binding named `HOST` pointing to the production hosting Worker. Only published files are available on these origins. The management API runs on the hosting Worker's own origin. Existing path-based links remain accessible.
 
-For a separate deployment, create a new Worker with a dedicated D1 binding, set `DASHBOARD` in `worker.mjs` and `API` in `script.js` to the two HTTPS origins, and deploy each separately. Keep uploaded content on a different origin from the dashboard. The Worker health endpoint is `/api/health`.
+Keep individual DNS records for other projects. Reserve each additional service name in `worker.mjs` before creating its DNS record. Update Workers separately from the GitHub Pages deployment. The health endpoint is `/api/health`. Cloudflare Free quotas apply. The previous Supabase service is disconnected and its accounts and uploads have not been migrated.
 
-Run `node test/worker.test.mjs` on Node.js 24 for local tests using in-memory SQLite. The tests do not access production.
+## Optional support
+
+**Support Vaultex** is hidden until configured. In [payment.js](payment.js), enter a public `payee` and at least one of the following.
+
+- `qrImage` — filename of a bank-issued merchant QR uploaded beside the page, such as `merchant.png`.
+- `upiId` — a public UPI ID for copying or opening a UPI app.
+- `paymentPage` — a public HTTPS checkout link. If set, it takes priority over the app link.
+
+Use only public payment details. Verify your recipient details before publishing. Visitors choose the amount in their payment app or checkout page. Confirm receipts through the bank or provider. Vaultex does not collect PINs, verify payments or unlock paid features. Clear the settings to disable support.
+
+## Test
+
+With Node.js 24, run `node test/worker.test.mjs` and `node test/payment.test.mjs`. The tests use in-memory SQLite and simulated payment controls. All tests run offline.
